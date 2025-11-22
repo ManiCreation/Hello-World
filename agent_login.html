@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Agent Login</title>
+  <style>
+    body {
+      background-color: #121212;
+      color: #00BFFF; /* Neon Blue */
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .terminal {
+      width: 80%;
+      max-width: 800px;
+      background-color: #1d1d1d;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+    .input-line {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .cursor {
+      width: 8px;
+      height: 16px;
+      background-color: #00BFFF;
+      margin-left: 4px;
+      animation: blink 0.8s step-end infinite;
+    }
+    .output {
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.4;
+    }
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+    .hidden { display: none; }
+    .login-button {
+      padding: 10px;
+      background-color: #00BFFF;
+      color: #121212;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .login-button:hover {
+      background-color: #009ACF;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <div class="output" id="output"></div>
+    <div class="input-line">
+      <span>Enter Agent Name:</span>
+      <input type="text" id="agentName" placeholder="Enter your name..." class="hidden">
+      <button class="login-button" id="startButton">Start Operation</button>
+    </div>
+  </div>
+
+  <script>
+    const startButton = document.getElementById("startButton");
+    const agentNameInput = document.getElementById("agentName");
+    const outputDiv = document.getElementById("output");
+
+    const missionName = "Mission ApexZero";
+    const finalMessage = "WELCOME AGENT — OPERATION HAS BEGUN";
+    let agentName = "";
+
+    // Typing Effect
+    function typeWriter(text, callback) {
+      let i = 0;
+      const speed = 50;
+      function type() {
+        if (i < text.length) {
+          outputDiv.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else {
+          callback();
+        }
+      }
+      type();
+    }
+
+    // Simulate login process
+    function startLoginProcess() {
+      outputDiv.innerHTML = "";
+      typeWriter("Initializing...\n", () => {
+        typeWriter("System Check: [✔] Secure\n", () => {
+          typeWriter("Agent Recognition: [✔] Verified\n", () => {
+            typeWriter("Mission: " + missionName + "\n", () => {
+              typeWriter("Accessing operation database... [✔]\n", () => {
+                typeWriter("Authentication Complete.\n", () => {
+                  setTimeout(() => {
+                    outputDiv.innerHTML += "<br><span>Agent Name: " + agentName + "</span>";
+                    outputDiv.innerHTML += "<br><strong>" + finalMessage + "</strong>";
+                  }, 500);
+                });
+              });
+            });
+          });
+        });
+      });
+    }
+
+    // Start button action
+    startButton.addEventListener("click", () => {
+      agentName = agentNameInput.value || "Agent_42";
+      agentNameInput.classList.add("hidden");
+      startButton.classList.add("hidden");
+      startLoginProcess();
+    });
+
+    // Show input box when the page loads
+    window.onload = () => {
+      agentNameInput.classList.remove("hidden");
+      startButton.classList.remove("hidden");
+    };
+  </script>
+</body>
+</html>
